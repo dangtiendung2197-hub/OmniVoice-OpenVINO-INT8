@@ -1,0 +1,52 @@
+Higgs Audio 2 · OmniVoice OpenVINO INT8 — third-party components
+
+Paths below are relative to licenses/ unless otherwise indicated.
+The corresponding upstream licenses and notices remain in effect.
+
+OmniVoice source, Apache-2.0 — upstream
+https://github.com/k2-fsa/OmniVoice
+Model weights, codec and modifications — ../MODEL_LICENSE.md and ../NOTICE
+
+omnivoice.cpp, MIT — ggml-src
+https://github.com/ServeurpersoCom/omnivoice.cpp/tree/c86095415d1b5d7983f8892799e0992a9dbce5e9
+GGML, MIT — ggml-src-ggml
+https://github.com/ServeurpersoCom/ggml/tree/9b044a1dabb929ba14444fab3fdff5ddebe067ee
+Local modifications in ../src/patch.py add CPU thread selection, a Rust
+diffusion callback and conditional allocation of GGML language model weights.
+
+OpenVINO 2026.5.1, Apache-2.0 — openvino/LICENSE
+https://github.com/openvinotoolkit/openvino
+See openvino/*third-party-programs.txt for runtime, oneDNN, oneTBB and hwloc.
+
+musl 1.2.5, MIT and component notices — MUSL-COPYRIGHT.txt
+https://musl.libc.org/releases/musl-1.2.5.tar.gz
+GCC 14.2 runtime libraries — GPL-3.0.txt and GCC-RUNTIME-EXCEPTION.txt
+https://github.com/gcc-mirror/gcc/tree/releases/gcc-14.2.0
+Rust standard library — RUST-STDLIB-COPYRIGHT.html
+https://github.com/rust-lang/rust
+
+Rust dependencies including build and platform-specific packages.
+License texts are preserved in ../src/vendor.tar.gz within each package.
+anstream 1.0.1 — MIT OR Apache-2.0
+anstyle 1.0.15 — MIT OR Apache-2.0
+anstyle-parse 1.0.1 — MIT OR Apache-2.0
+anstyle-query 1.1.6 — MIT OR Apache-2.0
+anstyle-wincon 3.0.12 — MIT OR Apache-2.0
+anyhow 1.0.105 — MIT OR Apache-2.0
+clap 4.6.10 — MIT OR Apache-2.0
+clap_builder 4.6.10 — MIT OR Apache-2.0
+clap_derive 4.6.9 — MIT OR Apache-2.0
+clap_lex 1.1.2 — MIT OR Apache-2.0
+colorchoice 1.0.6 — MIT OR Apache-2.0
+heck 0.5.0 — MIT OR Apache-2.0
+hound 3.5.1 — Apache-2.0
+is_terminal_polyfill 1.70.2 — MIT OR Apache-2.0
+once_cell_polyfill 1.70.2 — MIT OR Apache-2.0
+proc-macro2 1.0.107 — MIT OR Apache-2.0
+quote 1.0.47 — MIT OR Apache-2.0
+strsim 0.11.1 — MIT
+syn 3.0.10 — MIT OR Apache-2.0
+unicode-ident 1.0.27 — (MIT OR Apache-2.0) AND Unicode-3.0
+utf8parse 0.2.2 — Apache-2.0 OR MIT
+windows-link 0.101.0 — MIT OR Apache-2.0
+windows-sys 0.101.0 — MIT OR Apache-2.0

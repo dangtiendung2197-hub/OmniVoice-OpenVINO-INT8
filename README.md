@@ -1,15 +1,32 @@
-# OmniVoice OpenVINO INT8 cho Linux CPU
+# Higgs Audio 2 · OmniVoice OpenVINO INT8 cho Linux CPU
 
-[Tải bộ cài Linux v1.0.0](https://github.com/dangtiendung2197-hub/OmniVoice-OpenVINO-INT8/releases/tag/v1.0.0) · [Nghe thử tiếng Việt](examples/test-int8.wav)
+**For research and non-commercial use only.** Bộ trọng số dành cho thử nghiệm và sử dụng phi thương mại. Mỗi thành phần có giấy phép riêng.
 
-Tải hai phần .001, .002 và SHA256SUMS từ Assets vào cùng thư mục. Mã nguồn trên nhánh main không chứa model. Lệnh sau ghép và kiểm tra bộ cài trước khi giải nén. Cần khoảng 8 GB trống.
+**Built with Meta Llama 3**
+
+> Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved". based on Meta Llama 3
+
+[Ghi công](NOTICE) · [Điều kiện sử dụng mô hình](MODEL_LICENSE.md) · [Thư viện đi kèm](licenses/THIRD-PARTY-NOTICES.txt)
+
+[Nghe thử tiếng Việt](examples/test-int8.wav)
+
+## Cập nhật giấy phép cho bản 1.0.0
+
+Hai phần của bộ cài v1.0.0 đã phát hành chưa chứa đủ thông báo ghi công. Nếu đã tải bản này, **hãy bổ sung tài liệu trước khi chia sẻ lại**. Đặt hai phần, tệp SHA256SUMS và thư mục mã nguồn nhánh main cạnh nhau. Thay đường dẫn REPO dưới đây nếu tên thư mục khác.
+
+```sh
+REPO=./OmniVoice-OpenVINO-INT8
+cat omnivoice-openvino-int8-linux.tar.001 omnivoice-openvino-int8-linux.tar.002 > omnivoice-openvino-int8-linux.tar
+sha256sum -c "$REPO/SHA256SUMS"
+tar xf omnivoice-openvino-int8-linux.tar
+sh "$REPO/update-notices.sh" "OpenVINO INT8"
+```
+
+## Chạy trên Linux
 
 Bản thử nghiệm x86-64-v3, 4 luồng, không GPU. Dùng Linux glibc với libstdc++ mới cho OpenVINO (đã thử loader và thư viện hệ thống Ubuntu 24.04 trên WSL Alpine). GGML có bản thực thi tĩnh. Không cần Python khi chạy. Giải nén vào ổ đĩa Linux cục bộ.
 
 ```sh
-cat omnivoice-openvino-int8-linux.tar.001 omnivoice-openvino-int8-linux.tar.002 > omnivoice-openvino-int8-linux.tar
-sha256sum -c SHA256SUMS
-tar xf omnivoice-openvino-int8-linux.tar
 cd "OpenVINO INT8"
 sha256sum -c SHA256SUMS
 ./run.sh --text "Xin chào, đây là giọng nói tiếng Việt." -o hello.wav
@@ -56,4 +73,3 @@ BACKEND=ggml ./run.sh --ir int8-moi.xml --text "Thử mô hình mới." -o moi.w
 ```
 
 Dữ liệu capture gồm token và mặt nạ của đầu vào. Chỉ dùng các câu và bản ghi phù hợp để lưu cục bộ. Dùng tập câu tiếng Việt đa dạng hơn khi hiệu chuẩn cho sản xuất.
-
