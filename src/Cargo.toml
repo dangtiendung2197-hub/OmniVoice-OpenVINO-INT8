@@ -1,0 +1,13 @@
+[package]
+name="omni-hybrid"
+version="0.1.0"
+edition="2021"
+[lib]
+crate-type=["staticlib"]
+path="lib.rs"
+[dependencies]
+hound="3.5"
+anyhow="1"
+clap={version="4",features=["derive"]}
+[profile.release]
+panic="abort"
